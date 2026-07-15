@@ -376,6 +376,41 @@
   .card-wave{width:150px;height:26px;opacity:0.7;}
   .card-wave path{transition:stroke .3s ease;}
 
+  /* ---------- MORE BUILDS (compact grid) ---------- */
+  .more-builds-head{
+    margin:70px 0 30px;
+    display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+  .more-builds-head h3{
+    font-family:'Fraunces',serif;font-weight:400;font-size:22px;
+  }
+  .more-builds-head span{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);
+  }
+  .mini-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  @media (max-width:900px){ .mini-grid{grid-template-columns:1fr;} }
+  .mini-card{
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    padding:30px 26px;
+    display:flex;flex-direction:column;
+    transition:background .25s ease, border-color .25s ease;
+  }
+  .mini-card:hover{background:#1E232E;border-color:var(--brass);}
+  .mini-spec-id{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--teal);
+    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;
+  }
+  .mini-title{font-family:'Fraunces',serif;font-size:19px;font-weight:500;margin-bottom:10px;}
+  .mini-pitch{color:var(--text-muted);font-size:13.5px;margin-bottom:18px;flex-grow:1;}
+  .mini-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+  .mini-stack .chip{font-size:10.5px;padding:4px 8px;}
+  .mini-links{display:flex;gap:14px;}
+
   /* ---------- TIMELINE ---------- */
   .timeline{border-left:1px solid var(--line);margin-left:6px;}
   .tl-item{position:relative;padding:0 0 52px 42px;}
@@ -403,10 +438,10 @@
   }
 
   /* ---------- ACHIEVEMENTS ---------- */
-  .ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
   @media (max-width:700px){ .ach-grid{grid-template-columns:1fr;} }
-  .ach-card{background:var(--surface);padding:32px;transition:background .25s ease;}
-  .ach-card:hover{background:var(--surface-2);}
+  .ach-card{background:var(--surface-2);border:1px solid var(--line);padding:32px;transition:background .25s ease, border-color .25s ease;}
+  .ach-card:hover{background:#1E232E;border-color:var(--brass);}
   .ach-tag{
     font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--teal);
     letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;display:block;
@@ -483,7 +518,7 @@
     <p class="hero-role">I build systems that turn <strong>raw signal into structured intelligence</strong> — voice interviews scored in real time, video lectures reshaped into study guides, sensors talking to software. Final-year IoT engineer at MITS Gwalior.</p>
     <div class="hero-actions">
       <a href="#work" class="btn btn-solid">View selected work ↓</a>
-      <a href="https://drive.google.com/file/d/1joHMvG_toAr0v_mkYK8-WjEGmYCurl36/view?usp=sharing" class="btn btn-outline" download>Download résumé</a>
+      <a href="AnanniyaAcharya_resume.pdf" class="btn btn-outline" download>Download résumé</a>
     </div>
   </div>
   <div class="hero-meta wrap">
@@ -562,7 +597,7 @@
       <div class="project-bottom">
         <div class="project-links">
           <a href="https://github.com/SlimmShadyyy/mock-ai-interview" class="link-btn" target="_blank" rel="noopener">Source →</a>
-          <a href="https://mock-ai-interview-frontend.onrender.com/" class="link-btn" target="_blank" rel="noopener">Deployed Link →</a>
+          <a href="https://mock-ai-interview-frontend.onrender.com/" class="link-btn" target="_blank" rel="noopener">Live demo →</a>
           <a href="https://www.loom.com/share/5cdbc8b76b9c4c0f9243f4c0fabe79f0" class="link-btn" target="_blank" rel="noopener">Watch demo video →</a>
         </div>
       </div>
@@ -586,8 +621,51 @@
       <div class="project-bottom">
         <div class="project-links">
           <a href="https://github.com/SlimmShadyyy/note-stream" class="link-btn" target="_blank" rel="noopener">Source →</a>
-          <a href="https://note-stream-three.vercel.app/" class="link-btn">Deployed Link →</a>
-          <a href="https://drive.google.com/file/d/1dasIsg9yCQhKfzFZtDABphzWeZdoUfey/view?usp=sharing" class="link-btn">Watch demo video →</a>
+          <a href="https://note-stream-three.vercel.app/" class="link-btn" target="_blank" rel="noopener">Live demo →</a>
+          <a href="https://drive.google.com/file/d/1dasIsg9yCQhKfzFZtDABphzWeZdoUfey/view?usp=sharing" class="link-btn" target="_blank" rel="noopener">Watch demo video →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="more-builds-head reveal">
+      <h3>More builds</h3>
+      <span>THREE MORE FROM THE SAME REPO SHELF</span>
+    </div>
+    <div class="mini-grid reveal">
+      <div class="mini-card">
+        <span class="mini-spec-id">Spec — Career Ops</span>
+        <div class="mini-title">AI Job Tracker</div>
+        <p class="mini-pitch">MERN app that turns job hunting into a Kanban pipeline: Gemini parses job descriptions, drafts resume bullet points, and streams cover letters token-by-token instead of making you wait for the full draft.</p>
+        <div class="mini-stack">
+          <span class="chip">React</span><span class="chip">Vite</span><span class="chip">TanStack Query</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">Gemini 2.5 Flash</span>
+        </div>
+        <div class="mini-links">
+          <a href="https://github.com/SlimmShadyyy/AI-Job-Tracker" class="link-btn" target="_blank" rel="noopener">Source →</a>
+          <a href="https://ai-job-tracker-rouge.vercel.app" class="link-btn" target="_blank" rel="noopener">Live →</a>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <span class="mini-spec-id">Spec — Real-Time Sync</span>
+        <div class="mini-title">Kanban Board</div>
+        <p class="mini-pitch">A WebSocket-powered Kanban board where task moves, uploads, and priority changes sync across every connected client instantly, with a live progress chart and drag-and-drop columns.</p>
+        <div class="mini-stack">
+          <span class="chip">React</span><span class="chip">Socket.IO</span><span class="chip">Node.js</span><span class="chip">Vitest</span><span class="chip">Playwright</span>
+        </div>
+        <div class="mini-links">
+          <a href="https://github.com/SlimmShadyyy/kanban-app" class="link-btn" target="_blank" rel="noopener">Source →</a>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <span class="mini-spec-id">Spec — Meeting Intelligence</span>
+        <div class="mini-title">Hintro Meeting API</div>
+        <p class="mini-pitch">A REST API that reads raw meeting transcripts, has Gemini extract action items and owners, then auto-pings Slack when a task goes overdue — JWT-secured and Dockerized for deployment.</p>
+        <div class="mini-stack">
+          <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Gemini</span><span class="chip">Slack API</span><span class="chip">Docker</span>
+        </div>
+        <div class="mini-links">
+          <a href="https://github.com/SlimmShadyyy/intelligence-meeting" class="link-btn" target="_blank" rel="noopener">Source →</a>
         </div>
       </div>
     </div>
@@ -610,7 +688,7 @@
           <li>Created instructional video content teaching Arduino fundamentals, combining technical depth with editing craft.</li>
           <li>Worked independently across content, technical accuracy, and delivery.</li>
         </ul>
-        <a href="https://drive.google.com/file/d/1OPpQ4pp27yNVgxxTOacPTXpdeSjlRWB-/view?usp=sharing" class="tl-link">View certificate →</a>
+        <a href="https://drive.google.com/file/d/1OPpQ4pp27yNVgxxTOacPTXpdeSjlRWB-/view?usp=sharing" class="tl-link" target="_blank" rel="noopener">View certificate →</a>
       </div>
       <div class="tl-item">
         <div class="tl-dot"></div>
@@ -650,12 +728,13 @@
         <span class="ach-tag">Mentorship</span>
         <div class="ach-title">Code; Without Barriers — India Cohort</div>
         <div class="ach-desc">Selected as a mentee in the national mentorship program.</div>
-        <a href="https://drive.google.com/file/d/1p4VM4x8sUqPud7pvwdRek-jmvdY87JYa/view?usp=sharing" class="ach-link">View certificate →</a>
+        <a href="https://drive.google.com/file/d/1p4VM4x8sUqPud7pvwdRek-jmvdY87JYa/view?usp=sharing" class="ach-link" target="_blank" rel="noopener">View certificate →</a>
       </div>
       <div class="ach-card">
         <span class="ach-tag">Certification</span>
         <div class="ach-title">Industry 4.0 &amp; Industrial IoT</div>
-        <a href="https://drive.google.com/file/d/1kY9rIFLTLImxE-OAqMHDMNR7ijXLXJKp/view?usp=sharing" class="ach-desc">NPTEL certification.</a>
+        <div class="ach-desc">NPTEL certification.</div>
+        <a href="https://drive.google.com/file/d/1kY9rIFLTLImxE-OAqMHDMNR7ijXLXJKp/view?usp=sharing" class="ach-link" target="_blank" rel="noopener">View certificate →</a>
       </div>
       <div class="ach-card">
         <span class="ach-tag">Leadership</span>
@@ -666,7 +745,7 @@
         <span class="ach-tag">Hackathon</span>
         <div class="ach-title">Google Girl Hackathon 2025 — Round 3</div>
         <div class="ach-desc">Advanced to the third round of selection.</div>
-        <a href="https://drive.google.com/file/d/1ctKGv0dxp2s3gVy90pewFLXP57zBwwfT/view?usp=sharing" class="ach-link">View selection email →</a>
+        <a href="https://drive.google.com/file/d/1ctKGv0dxp2s3gVy90pewFLXP57zBwwfT/view?usp=sharing" class="ach-link" target="_blank" rel="noopener">View selection email →</a>
       </div>
     </div>
   </div>
